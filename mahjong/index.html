@@ -8,50 +8,50 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mahjong"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="simge-180.png"><link rel="icon" href="simge-192.png">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:light;--blue:#14479c;--deep:#0b2d6b;--turq:#19a7a5;--cream:#fffaf0;--red:#d62f3c;--ink:#10254d}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html,body{height:100%}
-body{margin:0;background:radial-gradient(ellipse 90% 60% at 50% 48%,var(--g0,#3f8fe0) 0,var(--g1,#1f5fbd) 48%,var(--g2,#103f91) 100%) fixed;color:var(--cream);font:600 20px/1.35 "Baloo 2",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(ellipse 90% 60% at 50% 48%,var(--g0,#3f8fe0) 0,var(--g1,#1f5fbd) 48%,var(--g2,#103f91) 100%) fixed;color:var(--cream);font:600 20px/1.35 "Baloo 2",system-ui,sans-serif;overflow-x:hidden;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:4px solid #ffd447;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-#bg{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#bg{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none}
 #app{position:relative;min-height:100%;display:flex;flex-direction:column}
 header{position:relative;background:var(--cream);color:var(--ink);overflow:hidden;border-bottom:6px solid var(--turq)}
-header>svg{position:absolute;inset:0;width:100%;height:100%}
+header>svg{position:absolute;top:0;left:0;width:100%;height:100%}
 .top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:620px;margin:auto;padding:12px 16px}
-h1{margin:0;white-space:nowrap;font-size:clamp(25px,7.6vw,34px);line-height:1.05;font-weight:800;background:var(--cream);padding:4px 12px 2px;border-radius:14px;margin-left:-12px}
-.top div{display:flex;gap:8px}.top button{min-height:48px;padding:0 13px;border-radius:16px;background:var(--red);color:#fff;font-weight:700}.top #snd{background:var(--deep)}
+h1{margin:0;white-space:nowrap;font-size:28px;font-size:clamp(25px,7.6vw,34px);line-height:1.05;font-weight:800;background:var(--cream);padding:4px 12px 2px;border-radius:14px;margin-left:-12px}
+.top div{display:flex}.top div button+button{margin-left:8px}.top button{min-height:48px;padding:0 13px;border-radius:16px;background:var(--red);color:#fff;font-weight:700}.top #snd{background:var(--deep)}
 </style>
 <svg id="bg" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><g id="pt"><path d="M200 200C176 160 176 118 200 84c24 34 24 76 0 116Z"/><path d="M200 78c-15-20-15-40 0-62 15 22 15 42 0 62Z"/></g></defs><g fill="#fff" opacity=".075"><use href="#pt"/><use href="#pt" transform="rotate(30 200 200)"/><use href="#pt" transform="rotate(60 200 200)"/><use href="#pt" transform="rotate(90 200 200)"/><use href="#pt" transform="rotate(120 200 200)"/><use href="#pt" transform="rotate(150 200 200)"/><use href="#pt" transform="rotate(180 200 200)"/><use href="#pt" transform="rotate(210 200 200)"/><use href="#pt" transform="rotate(240 200 200)"/><use href="#pt" transform="rotate(270 200 200)"/><use href="#pt" transform="rotate(300 200 200)"/><use href="#pt" transform="rotate(330 200 200)"/></g><g fill="none" stroke="#fff" stroke-width="2.5" opacity=".1"><circle cx="200" cy="200" r="122"/><circle cx="200" cy="200" r="188"/></g></svg>
 <div id="app"><header><svg aria-hidden="true"><defs><pattern id="iz" width="92" height="76" patternUnits="userSpaceOnUse"><g id="tl"><path d="M23 66V36" stroke="#19a7a5" stroke-width="4"/><path d="M23 62C12 60 8 50 9 42c9 3 14 10 14 20ZM23 62c11-2 15-12 14-20-9 3-14 10-14 20Z" fill="#19a7a5"/><path d="M23 40c-12-2-13-17-9-29 5 4 7 8 9 13 2-5 4-9 9-13 4 12 3 27-9 29Z" fill="#d62f3c"/></g><use href="#tl" transform="translate(46 -30)"/><use href="#tl" transform="translate(46 46)"/></pattern></defs><rect width="100%" height="100%" fill="url(#iz)" opacity=".5"/></svg>
 <div class="top"><h1 id="name">Bölüm 1</h1><div><button id="snd" aria-pressed="true">Ses</button><button id="mine">Şehirler</button></div></div></header>
 <style>
-main{flex:1;width:100%;max-width:620px;margin:auto;padding:8px 12px 14px;display:flex;flex-direction:column;gap:8px}
+main{flex:1;width:100%;max-width:620px;margin:auto;padding:8px 12px 14px;display:flex;flex-direction:column}main>*+*{margin-top:8px}
 #wrap{flex:1;min-height:320px;display:grid;place-items:center}
 #board{position:relative;isolation:isolate}
 #tray{position:relative;align-self:center;flex:none;width:calc(var(--sw)*4 + 20px);height:calc(var(--sw)*1.2 + 18px);border-radius:20px;background:repeating-linear-gradient(2deg,#0000 0 11px,#6b3a1426 11px 13px),linear-gradient(#a8642c,#c98443 55%,#a8642c);box-shadow:inset 0 0 0 4px #7d451b,inset 0 0 0 6px #e8b46c,0 6px 0 #6a3813,0 12px 14px #04184288;z-index:3}
-#tray.full{animation:sh .3s 2}@keyframes sh{25%{translate:-6px}75%{translate:6px}}
+#tray.full{animation:sh .3s 2}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 #tray i{position:absolute;top:9px;width:calc(var(--sw) - 8px);height:calc(var(--sw)*1.2 - 4px);border-radius:12px;background:#5d3012;box-shadow:inset 0 4px 7px #2b1405,0 1px 0 #e8b46c}
 #tray .t{top:8px;transition:left .18s;pointer-events:none}
 .acts small{display:inline-grid;place-items:center;min-width:28px;height:28px;margin-left:5px;border-radius:14px;background:#fff;color:var(--ink);font-size:17px;line-height:1}
-.t{--side:1px 1px 0 #fff3d6,2px 3px 0 #ecd9ac,3px 4px 0 #dcc48d,4px 6px 0 #24b8b2,5px 7px 0 #17a09d,6px 9px 0 #0c7a7b;position:absolute;width:var(--w);height:var(--h);border-radius:calc(var(--w)*.17);background:linear-gradient(155deg,#fff 0,#fffaf0 45%,#f6e9cd 100%);box-shadow:inset 0 0 0 1.5px #e3d1a6,inset 2px 3px 0 #fff,inset -2px -3px 5px #d9c08a66,var(--side),10px 14px 9px #04184299;transition:translate .15s}
-.t svg{position:absolute;inset:5% 4%;width:92%;height:90%;pointer-events:none}
-.t::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#1a2f5e;opacity:0;transition:opacity .2s;pointer-events:none}.t.no::after{opacity:.38}
-.t.hint{background:#ffe88a;box-shadow:inset 0 0 0 5px #ffb400,var(--side),0 0 22px 6px #ffe14dcc;animation:h .7s ease-in-out infinite alternate}@keyframes h{to{background:#ffd447;translate:0 -6px}}
+.t{--side:1px 1px 0 #fff3d6,2px 3px 0 #ecd9ac,3px 4px 0 #dcc48d,4px 6px 0 #24b8b2,5px 7px 0 #17a09d,6px 9px 0 #0c7a7b;position:absolute;width:var(--w);height:var(--h);border-radius:calc(var(--w)*.17);background:linear-gradient(155deg,#fff 0,#fffaf0 45%,#f6e9cd 100%);box-shadow:inset 0 0 0 1.5px #e3d1a6,inset 2px 3px 0 #fff,inset -2px -3px 5px #d9c08a66,var(--side),10px 14px 9px #04184299;transition:transform .15s}
+.t svg{position:absolute;top:5%;left:4%;width:92%;height:90%;pointer-events:none}
+.t::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;border-radius:inherit;background:#1a2f5e;opacity:0;transition:opacity .2s;pointer-events:none}.t.no::after{opacity:.38}
+.t.hint{background:#ffe88a;box-shadow:inset 0 0 0 5px #ffb400,var(--side),0 0 22px 6px #ffe14dcc;animation:h .7s ease-in-out infinite alternate}@keyframes h{to{background:#ffd447;transform:translateY(-6px)}}
 .t.gone{pointer-events:none}
-#msg{text-shadow:0 2px 3px #04184299;margin:0;text-align:center;min-height:1.4em;font-weight:700}
-.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.acts button{min-height:60px;border-radius:18px;background:linear-gradient(var(--g3,#2456ae),var(--g4,#123c86));box-shadow:inset 0 2px 0 #ffffff55,0 5px 0 var(--g5,#0a2658);font-weight:700;font-size:19px}.acts button:active{translate:0 3px}.acts #hint{background:linear-gradient(#ffe27a,#ffc21f);box-shadow:inset 0 2px 0 #fff6cc,0 5px 0 #b97b00;color:var(--ink)}
-.sheet{position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;padding:16px;background:#06204fdd}
+#msg{text-shadow:0 2px 3px #04184299;margin:8px 0 0;text-align:center;min-height:1.4em;font-weight:700}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:10px;gap:10px}.acts button{min-height:60px;border-radius:18px;background:linear-gradient(var(--g3,#2456ae),var(--g4,#123c86));box-shadow:inset 0 2px 0 #ffffff55,0 5px 0 var(--g5,#0a2658);font-weight:700;font-size:19px}.acts button:active{transform:translateY(3px)}.acts #hint{background:linear-gradient(#ffe27a,#ffc21f);box-shadow:inset 0 2px 0 #fff6cc,0 5px 0 #b97b00;color:var(--ink)}
+.sheet{position:fixed;top:0;right:0;bottom:0;left:0;z-index:99;display:flex;align-items:center;justify-content:center;padding:16px;background:#06204fdd}
 .sheet section{width:100%;max-width:520px;max-height:100%;overflow:auto;background:var(--cream);color:var(--ink);border-radius:28px;padding:22px 18px;text-align:center}
 .sheet h2{margin:0 0 6px;font-size:36px;line-height:1.05;font-weight:800}.sheet p{margin:0 0 12px}
 .go{display:block;width:100%;min-height:64px;margin-top:12px;border-radius:18px;background:var(--red);color:#fff;font-weight:800;font-size:24px}.alt{background:var(--deep);font-size:20px;min-height:54px}
-.big{width:150px;height:176px;margin:8px auto 14px;position:relative;border-radius:22px;background:#fff;box-shadow:inset 0 0 0 3px #e4d9bf,6px 8px 0 var(--turq),9px 12px 0 #0e7f80}.big svg{position:absolute;inset:8%;width:84%;height:84%}
-#shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 8px}#shelf h3{grid-column:1/-1;margin:12px 0 0;font-size:24px;line-height:1.1;text-align:left;color:var(--red)}#shelf div{font-size:15px;line-height:1.15}#shelf span{display:block;aspect-ratio:1;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 2px #e4d9bf;padding:8%;margin-bottom:3px}#shelf svg{width:100%;height:100%}#shelf b{display:block;font-weight:800;font-size:clamp(12.5px,3.5vw,15px);letter-spacing:-.02em;margin-inline:-4px;color:var(--ink);overflow-wrap:anywhere}#shelf h3 small{font-size:17px;color:var(--ink)}#shelf .q{color:#6b7fa8}#shelf .q span{background:#d9e1f0;box-shadow:none;display:grid;place-items:center;font-size:32px;font-weight:800;color:#7f93bd}
+.big{width:150px;height:176px;margin:8px auto 14px;position:relative;border-radius:22px;background:#fff;box-shadow:inset 0 0 0 3px #e4d9bf,6px 8px 0 var(--turq),9px 12px 0 #0e7f80}.big svg{position:absolute;top:8%;left:8%;width:84%;height:84%}
+#shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-gap:10px 8px;gap:10px 8px}@supports not (aspect-ratio:1){#shelf span{height:21vw;max-height:110px}}#shelf h3{grid-column:1/-1;margin:12px 0 0;font-size:24px;line-height:1.1;text-align:left;color:var(--red)}#shelf div{font-size:15px;line-height:1.15}#shelf span{display:block;aspect-ratio:1;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 2px #e4d9bf;padding:8%;margin-bottom:3px}#shelf svg{width:100%;height:100%}#shelf b{display:block;font-weight:800;font-size:13px;font-size:clamp(12.5px,3.5vw,15px);letter-spacing:-.02em;margin-inline:-4px;color:var(--ink);overflow-wrap:anywhere}#shelf h3 small{font-size:17px;color:var(--ink)}#shelf .q{color:#6b7fa8}#shelf .q span{background:#d9e1f0;box-shadow:none;display:grid;place-items:center;font-size:32px;font-weight:800;color:#7f93bd}
 </style>
 <main><div id="tray" role="group" aria-label="Raf"></div><div id="wrap"><div id="board" role="group" aria-label="Taşlar"></div></div>
 <p id="msg" aria-live="polite"></p>
@@ -60,6 +60,18 @@ main{flex:1;width:100%;max-width:620px;margin:auto;padding:8px 12px 14px;display
 <div class="sheet" id="lost" hidden><section role="dialog" aria-labelledby="lh"><h2 id="lh">Yandın!</h2><p>Raf doldu, eş çıkmadı.</p><button class="go" id="retry">Baştan başla</button></section></div>
 <div class="sheet" id="col" hidden><section role="dialog" aria-labelledby="ch"><h2 id="ch">Türkiye turu</h2><p id="cp"></p><div id="shelf"></div><button class="go" id="close">Oyuna dön</button><button class="go alt" id="first">1. bölümden başla</button></section></div>
 <script>
+// Eski telefonlar (iOS 11-13) için eksik komutlar. Oyun yine açılmazsa nedenini ekrana yazar.
+(function(){
+var A=Array.prototype,E=Element.prototype,ilk='';
+if(!A.flat)A.flat=function(){return A.concat.apply([],this)};
+if(!A.flatMap)A.flatMap=function(f){return this.map(f).flat()};
+var asil=E.animate;E.animate=function(k,o){if(asil)try{return asil.call(this,k,o)}catch(e){}var a={onfinish:null};setTimeout(function(){if(a.onfinish)a.onfinish()},(o&&o.duration)||0);return a};
+window.addEventListener('error',function(e){if(e.message&&!ilk)ilk=e.message+' ('+(e.lineno||0)+')'});
+window.addEventListener('load',function(){if(window.__acildi)return;var v=/OS (\d+[_\d]*) like/.exec(navigator.userAgent),d=document.createElement('div');
+d.style.cssText='position:fixed;top:0;left:0;right:0;z-index:999;background:#fffaf0;color:#10254d;padding:24px;font:600 20px/1.4 sans-serif';
+d.textContent='Oyun bu telefonda açılamadı. Bu ekranın fotoğrafını oğluna gönder. iOS: '+(v?v[1].replace(/_/g,'.'):'?')+' · '+(ilk||'neden bilinmiyor');document.body.appendChild(d)})
+})();
+</script><script>
 {
 // Motifler: ad, 100x100 çizim, simgesi olduğu il
 const M=[
@@ -199,13 +211,13 @@ function deal(ts,bag,open,h,R){
   for(let q=0;q<ts.length;q++){const f=p.filter(a=>!a.off&&free(a,p)),a=f[R()*f.length|0];a.off=true;sira.push(a.t);
     if(bag.length&&(!open.length||open.length<h&&R()<.68)){const k=bag.pop();open.push(k);a.t.k=k}else a.t.k=open.splice(R()<.6?0:R()*open.length|0,1)[0]}return sira}
 const hold=n=>n<4?1:n<9?2:3;
-function make(n){const R=rng(n*7717+3),ts=spots(form(n)).map((s,i)=>({...s,i,off:false}));
+function make(n){const R=rng(n*7717+3),ts=spots(form(n)).map((s,i)=>Object.assign({},s,{i,off:false}));
   const order=shuf([...Array(kinds(n)).keys()],R),ks=[];const neu=kinds(n)-1;const yeni=order.filter(k=>k>neu-8);order.sort((a,b)=>(yeni.includes(b)?1:0)-(yeni.includes(a)?1:0));if(n<M.length-5){order.splice(order.indexOf(neu),1);order.unshift(neu)}else shuf(order,R);
   for(let q=0;q<ts.length/2;q++)ks.push(order[(q/(n<4?1:2)|0)%order.length]);ts.sira=deal(ts,shuf(ks,R),[],hold(n),R);return ts}
-let st={at:1,max:1,snd:true};try{st={...st,...JSON.parse(localStorage.getItem('cay-simit-raf')||'{}')}}catch(e){}
+let st={at:1,max:1,snd:true};try{Object.assign(st,JSON.parse(localStorage.getItem('cay-simit-raf')||'{}'))}catch(e){}
 let n,ts,tray,left,els,over,lost,tm;
 const state=()=>({n,t:ts.map(t=>[t.x,t.y,t.z,t.k,t.off?1:0]),r:tray.map(t=>t.i),left});
-const save=()=>{try{localStorage.setItem('cay-simit-raf',JSON.stringify({...st,b:over?null:state()}))}catch(e){}};
+const save=()=>{try{localStorage.setItem('cay-simit-raf',JSON.stringify(Object.assign({},st,{b:over?null:state()})))}catch(e){}};
 const live=()=>ts.filter(t=>!t.off);
 // En kısa yoldan bir çift tamamlayan ilk taşı bulur
 function best(){const h=tray.map(t=>t.k),q=[[]];
@@ -229,7 +241,7 @@ const place=()=>tray.forEach((t,i)=>{const e=$('tray').querySelector(`[data-r="$
 const say=s=>$('msg').textContent=s||'';
 const base=()=>n===1&&live().length>6?'Açık taşa dokun, rafa çıkar. Aynı iki taş buluşunca yok olur.':live().length+tray.length+' taş kaldı';
 function load(l,b){clearTimeout(tm);n=l;over=lost=false;for(const i of['win','col','lost'])$(i).hidden=true;
-  ts=b?b.t.map(([x,y,z,k,o],i)=>({x,y,z,k,off:!!o,i})):make(l);tray=(b?.r||[]).map(i=>ts[i]);left=b?.left||{undo:3,hint:3,mix:3};
+  ts=b?b.t.map(([x,y,z,k,o],i)=>({x,y,z,k,off:!!o,i})):make(l);tray=(b&&b.r||[]).map(i=>ts[i]);left=b&&b.left||{undo:3,hint:3,mix:3};
   RENK[((l-1)/10|0)%RENK.length].forEach((c,i)=>document.documentElement.style.setProperty('--g'+i,c));
   st.at=l;st.max=Math.max(st.max,l);draw();shelf();say(base());save();
   if(tray.length>3)full();
@@ -250,7 +262,7 @@ function tap(i){const t=ts[i];if(over||lost||!t||t.off)return;const e=els[i];B.q
   const from=e.getBoundingClientRect(),m=tray.find(o=>o.k===t.k),at=m?tray.indexOf(m):tray.length;t.off=true;els[i]=null;e.remove();
   const c=chip(t,at);$('tray').append(c);const to=c.getBoundingClientRect(),dx=from.x-to.x,dy=from.y-to.y,sc=from.width/to.width;c.style.transformOrigin='0 0';
   const fly=c.animate([{transform:`translate(${dx}px,${dy}px) scale(${sc})`},{transform:'none'}],{duration:calm?1:230,easing:'cubic-bezier(.3,.7,.3,1)'});snd(480,.08);
-  if(m){tray.splice(at,1);const o=$('tray').querySelector(`[data-r="${m.i}"]:not(.gone)`);[c,o].forEach(x=>x?.classList.add('gone'));c.style.zIndex=5;
+  if(m){tray.splice(at,1);const o=$('tray').querySelector(`[data-r="${m.i}"]:not(.gone)`);[c,o].forEach(x=>x&&x.classList.add('gone'));c.style.zIndex=5;
     fly.onfinish=()=>{snd(660,.18);snd(990,.26,.08);spark(c);[c,o].forEach(x=>{if(!x)return;x.style.transformOrigin='50% 50%';x.animate([{transform:'none'},{transform:'scale(1.25)',offset:.4},{transform:'scale(.2)',opacity:0}],{duration:calm?1:260}).onfinish=()=>x.remove()});setTimeout(place,calm?1:200)}}
   else tray.push(t);
   look();say(m?full_(t.k):base());
@@ -268,9 +280,9 @@ $('mine').onclick=()=>{const h=kinds(st.max),iller=BOLGE.flatMap(b=>b[1]),ac=ill
 $('close').onclick=()=>{$('col').hidden=true;if(over)load(n+1);else if(lost)$('lost').hidden=false};$('first').onclick=()=>load(1);
 const sb=()=>{$('snd').setAttribute('aria-pressed',st.snd);$('snd').style.opacity=st.snd?1:.5};$('snd').onclick=()=>{st.snd=!st.snd;save();sb();snd(660,.15)};sb();
 addEventListener('resize',size);
-window.__make=make;window.__solve=l=>{const t=make(l),tr=[];for(const a of t.sira){if(!free(a,t))return'kapalı taş';a.off=true;const i=tr.indexOf(a.k);if(i>=0)tr.splice(i,1);else{tr.push(a.k);if(tr.length>3)return'raf doldu'}}return tr.length||t.some(a=>!a.off)?'bitmedi':''};window.__form=l=>JSON.stringify(form(l));window.__best=()=>best()?.i??-1;window.__open=()=>live().filter(t=>free(t,ts)).map(t=>t.i);window.__snap=()=>({n,over,lost,left:live().length,tray:tray.map(t=>t.k),b:left,W});
+window.__make=make;window.__solve=l=>{const t=make(l),tr=[];for(const a of t.sira){if(!free(a,t))return'kapalı taş';a.off=true;const i=tr.indexOf(a.k);if(i>=0)tr.splice(i,1);else{tr.push(a.k);if(tr.length>3)return'raf doldu'}}return tr.length||t.some(a=>!a.off)?'bitmedi':''};window.__form=l=>JSON.stringify(form(l));window.__best=()=>{const t=best();return t?t.i:-1};window.__open=()=>live().filter(t=>free(t,ts)).map(t=>t.i);window.__snap=()=>({n,over,lost,left:live().length,tray:tray.map(t=>t.k),b:left,W});
 window.__check=()=>{const h=[],c={};[...live(),...tray].forEach(t=>c[t.k]=(c[t.k]||0)+1);if(Object.values(c).some(v=>v%2))h.push('eşsiz taş var');if(B.querySelectorAll('.t').length!==live().length)h.push('ekrandaki taş sayısı farklı');if($('tray').querySelectorAll('.t:not(.gone)').length!==tray.length)h.push('raftaki taş sayısı farklı');if(new Set(tray.map(t=>t.k)).size!==tray.length)h.push('rafta eş duruyor');if(tray.length>3!==lost)h.push('raf doldu durumu yanlış');if(over!==!(live().length+tray.length))h.push('bitti durumu yanlış');if(!over&&!$('win').hidden)h.push('oyun sürerken bitiş açık');return h};
-const start=d=>{const b=d?.n?d:st.b;delete st.b;if(b&&b.t.some(t=>!t[4]))load(b.n,b);else load(Math.max(1,st.at|0))};
-const hot=window.claude?.hot;hot?.snapshot?.(()=>over?{}:state());if(hot?.ready)hot.ready(start);else start(hot?.data);
+const start=d=>{const b=d&&d.n?d:st.b;delete st.b;if(b&&b.t.some(t=>!t[4]))load(b.n,b);else load(Math.max(1,st.at|0))};
+const hot=window.claude&&window.claude.hot;if(hot&&hot.snapshot)hot.snapshot(()=>over?{}:state());if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data);window.__acildi=1;
 }
 </script><script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script></body></html>
